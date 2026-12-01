@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- 版面樣式（Tailwind 預先編譯，修改 HTML 後要重新 npm run build） -->
-    <link rel="stylesheet" href="css/app.css?v=17">
+    <link rel="stylesheet" href="css/app.css?v=18">
 </head>
 <body class="min-h-screen flex justify-center items-start">
 
@@ -248,77 +248,99 @@
                     </div>
                 </div>
 
-                <!-- 3 Nights Hotels Summary -->
+                <!-- 3 Nights Hotels Summary（第一層只放關鍵資訊，細節在 openHotelSheet 的底部面板） -->
                 <div class="pixel-box p-4 space-y-3">
                     <h3 class="font-bold text-base pixel-font flex items-center gap-2 text-[#4A2E1B]">
-                        <i class="fa-solid fa-bed text-[#D63E2F]"></i> 三晚住宿：入住、金額、設備
+                        <i class="fa-solid fa-bed text-[#D63E2F]"></i> 三晚住宿
                     </h3>
-                    <p class="text-xs text-[#6E472B] font-medium">🔒 這個網址是公開的，姓名、預約編號不放在網頁上。Check-in 出示護照＋報預約人姓名即可；預約編號可以填在下面欄位，只會存在你自己這支手機。</p>
                     <div class="space-y-2.5 text-sm">
                         <!-- Hotel 1 -->
-                        <div class="bg-[#FFF8E7] p-3 rounded border border-[#4A2E1B] space-y-2">
+                        <div class="bg-[#FFF8E7] p-3 rounded border border-[#4A2E1B] space-y-2.5">
                             <div class="flex justify-between items-start gap-2">
-                                <span class="font-black text-base text-[#D63E2F]">Day 1 (12/4 五)：御宿 野乃 境港</span>
-                                <button onclick="copyText('0859-44-5489', '御宿野乃境港 車機電話')" class="pixel-btn bg-white text-[#2B5B84] px-2 py-0.5 text-xs font-bold whitespace-nowrap">複製電話</button>
+                                <div class="min-w-0">
+                                    <div class="text-xs font-bold text-[#6E472B]">Day 1 ｜ 12/4 (五)</div>
+                                    <div class="font-black text-base text-[#D63E2F] leading-tight">御宿 野乃 境港</div>
+                                </div>
+                                <span class="bg-[#F5B041] text-[#4A2E1B] px-2 py-1 rounded font-bold text-xs whitespace-nowrap border-2 border-[#4A2E1B]">⚠️ 付款待確認</span>
                             </div>
-                            <div class="text-[#6E472B] font-medium">📍 鳥取県境港市大正町216 ｜ ☎️ 0859-44-5489</div>
                             <div class="grid grid-cols-2 gap-2 text-center">
                                 <div class="bg-white rounded border border-[#4A2E1B] p-1.5"><div class="text-xs text-[#6E472B] font-bold">入住</div><div class="font-mono font-black text-base text-[#2B5B84]">12/4 15:00〜</div><div class="text-xs text-[#6E472B]">登記抵達 19:00</div></div>
                                 <div class="bg-white rounded border border-[#4A2E1B] p-1.5"><div class="text-xs text-[#6E472B] font-bold">退房</div><div class="font-mono font-black text-base text-[#D63E2F]">12/5 11:00</div><div class="text-xs text-[#6E472B]">行程 08:30 出發</div></div>
                             </div>
-                            <div class="text-[#4A2E1B] font-medium leading-relaxed">🛏️ 和モダン 禁煙モデレートツイン × 2 間（4 人・含早餐）<br>💴 合計 ¥68,400 − 折價券 ¥500 − Dormy's 點數 700 ＝ <b class="text-[#D63E2F]">應付 ¥67,200</b>（每人約 ¥16,800）<br>💳 確認信沒寫是否已付款，Check-in 時確認是否要現場付</div>
-                            <ul class="text-xs text-[#4A2E1B] font-medium space-y-1 bg-white rounded border border-[#4A2E1B] p-2">
-                                <li>♨️ 天然溫泉「夕凪之湯」15:00〜隔天 10:00（整晚都能泡，三溫暖 1:00–5:00 暫停）</li>
-                                <li>🍜 免費「夜鳴拉麵」約 21:30〜23:00（有網站寫 22:00 開始，以館內公告為準）</li>
-                                <li>🍳 早餐自助約 70 道菜，6:30〜9:30（最後入場 9:00），境港海鮮丼必吃</li>
-                                <li>🅿️ 停車 1 晚 ¥500，15:00〜隔天 11:00；滿了會引導到站前合作停車場</li>
-                                <li>👣 全館榻榻米、房間外也能光腳走；有洗衣房</li>
-                            </ul>
-                            <input data-booking-key="nono" placeholder="📝 預約編號（只存在這支手機）" class="w-full bg-white border-2 border-[#4A2E1B] rounded px-2 py-1.5 text-sm font-mono">
+                            <div class="grid grid-cols-2 gap-2 text-center">
+                                <div class="bg-white rounded border border-[#4A2E1B] p-1.5"><div class="text-xs text-[#6E472B] font-bold">🍳 早餐</div><div class="font-mono font-black text-sm text-[#4A2E1B]">6:30〜9:30</div><div class="text-xs text-[#6E472B]">最後入場 9:00</div></div>
+                                <div class="bg-white rounded border border-[#4A2E1B] p-1.5"><div class="text-xs text-[#6E472B] font-bold">🅿️ 停車</div><div class="font-mono font-black text-sm text-[#4A2E1B]">¥500 / 晚</div><div class="text-xs text-[#6E472B]">滿了引導到站前</div></div>
+                            </div>
+                            <div class="bg-white rounded border border-[#4A2E1B] px-2.5 py-1.5">
+                                <div class="flex justify-between items-baseline gap-2">
+                                    <span class="text-xs font-bold text-[#6E472B] whitespace-nowrap">應付</span>
+                                    <span class="font-mono font-black text-base text-[#D63E2F]">¥67,200</span>
+                                </div>
+                                <div class="text-right text-xs font-bold text-[#6E472B]">每人約 ¥16,800</div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="copyText('0859-44-5489', '御宿野乃境港 電話')" class="pixel-btn bg-white text-[#2B5B84] py-1.5 text-xs font-bold">☎️ 複製電話</button>
+                                <button onclick="openHotelSheet('nono')" class="pixel-btn bg-[#2B5B84] text-white py-1.5 text-xs font-bold">📋 詳細資訊</button>
+                            </div>
                         </div>
                         <!-- Hotel 2 -->
-                        <div class="bg-[#FFF8E7] p-3 rounded border border-[#4A2E1B] space-y-2">
+                        <div class="bg-[#FFF8E7] p-3 rounded border border-[#4A2E1B] space-y-2.5">
                             <div class="flex justify-between items-start gap-2">
-                                <span class="font-black text-base text-[#D63E2F]">Day 2 (12/5 六)：星野集團 界 出雲</span>
-                                <button onclick="copyText('0853-54-5600', '界 出雲 車機電話')" class="pixel-btn bg-white text-[#2B5B84] px-2 py-0.5 text-xs font-bold whitespace-nowrap">複製電話</button>
+                                <div class="min-w-0">
+                                    <div class="text-xs font-bold text-[#6E472B]">Day 2 ｜ 12/5 (六)</div>
+                                    <div class="font-black text-base text-[#D63E2F] leading-tight">星野集團 界 出雲</div>
+                                </div>
+                                <span class="bg-[#388E3C] text-white px-2 py-1 rounded font-bold text-xs whitespace-nowrap border-2 border-[#4A2E1B]">✅ 已預付</span>
                             </div>
-                            <div class="text-[#6E472B] font-medium">📍 島根県出雲市大社町日御碕604 ｜ ☎️ 0853-54-5600</div>
                             <div class="grid grid-cols-2 gap-2 text-center">
                                 <div class="bg-white rounded border border-[#4A2E1B] p-1.5"><div class="text-xs text-[#6E472B] font-bold">入住</div><div class="font-mono font-black text-base text-[#2B5B84]">12/5 14:30〜</div><div class="text-xs text-[#6E472B]">行程約 14:30 到</div></div>
                                 <div class="bg-white rounded border border-[#4A2E1B] p-1.5"><div class="text-xs text-[#6E472B] font-bold">退房</div><div class="font-mono font-black text-base text-[#D63E2F]">12/6 〜11:00</div><div class="text-xs text-[#6E472B]">行程 10:00 出發</div></div>
                             </div>
-                            <div class="text-[#4A2E1B] font-medium leading-relaxed">🛏️ 和室 TC3（2 人）¥101,500 ＋ 和室 TA3（2 人）¥94,900<br>　（都含早晚餐、入浴稅 ¥300）<br>💴 總計 <b class="text-[#D63E2F]">¥196,400</b>（每人約 ¥49,100）<br><span class="inline-block bg-[#388E3C] text-white px-2 py-0.5 rounded font-bold text-xs mt-1">✅ 已刷卡預付，現場不用再付房費</span><br><span class="text-xs text-[#6E472B]">現場只會收追加的酒水、加點費用</span></div>
-                            <div class="text-xs text-[#6E472B] font-medium">⚠️ 取消費：40〜8 天前 10%、7〜0 天前 30%（11/28 起）、沒通知沒入住 100%；改日期或取消另收 ¥1,000 手續費</div>
-                            <ul class="text-xs text-[#4A2E1B] font-medium space-y-1 bg-white rounded border border-[#4A2E1B] p-2">
-                                <li>🍱 晚餐 17:30 或 19:30 開始（Check-in 時選）；基本專案應是「福神會席」，冬季蟹會席要另外升級</li>
-                                <li>🍳 早餐官網有兩種寫法（7:00〜8:45 / 7:30〜9:30），Check-in 時跟櫃台確認時段</li>
-                                <li>♨️ 內湯＋露天風呂（面向出雲松島、有躺著泡的寢湯），泡完有島根特產湯上飲品</li>
-                                <li>🎭 石見神樂「國讓」免費、免預約，演出時間 Check-in 時問</li>
-                                <li>🅿️ 免費停車、免預約；🚫 沒有接駁車</li>
-                                <li>📶 全館免費 Wi-Fi；房內有作務衣（當睡衣穿）、足袋襪、加濕空氣清淨機</li>
-                                <li>🗼 日御碕燈塔公車站走路 1 分鐘，傍晚散步去燈塔看夕陽</li>
-                            </ul>
-                            <input data-booking-key="kai" placeholder="📝 預約編號（只存在這支手機）" class="w-full bg-white border-2 border-[#4A2E1B] rounded px-2 py-1.5 text-sm font-mono">
+                            <div class="grid grid-cols-2 gap-2 text-center">
+                                <div class="bg-white rounded border border-[#4A2E1B] p-1.5"><div class="text-xs text-[#6E472B] font-bold">🍳 早餐</div><div class="font-mono font-black text-sm text-[#4A2E1B]">7:00〜9:30</div><div class="text-xs text-[#D63E2F] font-bold">時段 Check-in 問</div></div>
+                                <div class="bg-white rounded border border-[#4A2E1B] p-1.5"><div class="text-xs text-[#6E472B] font-bold">🅿️ 停車</div><div class="font-mono font-black text-sm text-[#388E3C]">免費</div><div class="text-xs text-[#6E472B]">免預約・無接駁車</div></div>
+                            </div>
+                            <div class="bg-white rounded border border-[#4A2E1B] px-2.5 py-1.5 text-xs font-bold text-[#4A2E1B]">🍱 含早晚餐｜晚餐 <span class="font-mono text-[#D63E2F]">17:30</span> 或 <span class="font-mono text-[#D63E2F]">19:30</span> 開始，Check-in 時選</div>
+                            <div class="bg-white rounded border border-[#4A2E1B] px-2.5 py-1.5">
+                                <div class="flex justify-between items-baseline gap-2">
+                                    <span class="text-xs font-bold text-[#6E472B] whitespace-nowrap">已付</span>
+                                    <span class="font-mono font-black text-base text-[#388E3C]">¥196,400</span>
+                                </div>
+                                <div class="text-right text-xs font-bold text-[#6E472B]">每人約 ¥49,100</div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="copyText('0853-54-5600', '界 出雲 電話')" class="pixel-btn bg-white text-[#2B5B84] py-1.5 text-xs font-bold">☎️ 複製電話</button>
+                                <button onclick="openHotelSheet('kai')" class="pixel-btn bg-[#2B5B84] text-white py-1.5 text-xs font-bold">📋 詳細資訊</button>
+                            </div>
                         </div>
                         <!-- Hotel 3 -->
-                        <div class="bg-[#FFF8E7] p-3 rounded border border-[#4A2E1B] space-y-2">
+                        <div class="bg-[#FFF8E7] p-3 rounded border border-[#4A2E1B] space-y-2.5">
                             <div class="flex justify-between items-start gap-2">
-                                <span class="font-black text-base text-[#D63E2F]">Day 3 (12/6 日)：Super Hotel 米子駅前</span>
-                                <button onclick="copyText('0859-32-9000', 'Super Hotel 米子駅前 電話')" class="pixel-btn bg-white text-[#2B5B84] px-2 py-0.5 text-xs font-bold whitespace-nowrap">複製電話</button>
+                                <div class="min-w-0">
+                                    <div class="text-xs font-bold text-[#6E472B]">Day 3 ｜ 12/6 (日)</div>
+                                    <div class="font-black text-base text-[#D63E2F] leading-tight">Super Hotel 米子駅前</div>
+                                </div>
+                                <span class="bg-[#E07A2E] text-white px-2 py-1 rounded font-bold text-xs whitespace-nowrap border-2 border-[#4A2E1B]">💴 現場付</span>
                             </div>
-                            <div class="text-[#6E472B] font-medium">📍 鳥取県米子市万能町112 ｜ ☎️ 0859-32-9000</div>
                             <div class="grid grid-cols-2 gap-2 text-center">
-                                <div class="bg-white rounded border border-[#4A2E1B] p-1.5"><div class="text-xs text-[#6E472B] font-bold">入住</div><div class="font-mono font-black text-base text-[#2B5B84]">12/6 15:00〜</div><div class="text-xs text-[#6E472B]">最晚 24:00・登記抵達 19:00</div></div>
+                                <div class="bg-white rounded border border-[#4A2E1B] p-1.5"><div class="text-xs text-[#6E472B] font-bold">入住</div><div class="font-mono font-black text-base text-[#2B5B84]">12/6 15:00〜</div><div class="text-xs text-[#6E472B]">登記抵達 19:00</div></div>
                                 <div class="bg-white rounded border border-[#4A2E1B] p-1.5"><div class="text-xs text-[#6E472B] font-bold">退房</div><div class="font-mono font-black text-base text-[#D63E2F]">12/7 10:00</div><div class="text-xs text-[#6E472B]">行程 09:09 出發</div></div>
                             </div>
-                            <div class="text-[#4A2E1B] font-medium leading-relaxed">🛏️ 分成 4 張單人預約（都是禁煙、含早餐）<br>　・房型隨機 × 3 間，各 ¥7,560<br>　・標準雙人床（150cm）× 1 間，¥7,830<br>💴 合計 <b class="text-[#D63E2F]">¥30,510</b><br><span class="inline-block bg-[#E07A2E] text-white px-2 py-0.5 rounded font-bold text-xs mt-1">💴 現場付款</span></div>
-                            <div class="text-xs text-[#6E472B] font-medium">⚠️ 取消費：當天取消、沒通知沒入住都收 100%</div>
-                            <ul class="text-xs text-[#4A2E1B] font-medium space-y-1 bg-white rounded border border-[#4A2E1B] p-2">
-                                <li class="text-[#D63E2F] font-bold">🅿️ 停車 1 晚 ¥500（只收現金）、先到先停只有 30 個位子、高度限 2m；15:00〜隔天 10:00 <u>停進去就不能中途開出來</u>，晚餐走路去米子站前吃</li>
-                                <li>♨️ 天然溫泉大浴場（男女輪替）</li>
-                                <li>🍳 免費健康早餐，6:30 開始</li>
-                            </ul>
-                            <input data-booking-key="super" placeholder="📝 預約編號（4 間，只存在這支手機）" class="w-full bg-white border-2 border-[#4A2E1B] rounded px-2 py-1.5 text-sm font-mono">
+                            <div class="grid grid-cols-2 gap-2 text-center">
+                                <div class="bg-white rounded border border-[#4A2E1B] p-1.5"><div class="text-xs text-[#6E472B] font-bold">🍳 早餐</div><div class="font-mono font-black text-sm text-[#4A2E1B]">6:30〜</div><div class="text-xs text-[#6E472B]">免費健康早餐</div></div>
+                                <div class="bg-white rounded border-2 border-[#D63E2F] p-1.5"><div class="text-xs text-[#6E472B] font-bold">🅿️ 停車</div><div class="font-mono font-black text-sm text-[#D63E2F]">¥500 現金</div><div class="text-xs text-[#D63E2F] font-bold">停了不能中途開出</div></div>
+                            </div>
+                            <div class="bg-white rounded border border-[#4A2E1B] px-2.5 py-1.5">
+                                <div class="flex justify-between items-baseline gap-2">
+                                    <span class="text-xs font-bold text-[#6E472B] whitespace-nowrap">現場付</span>
+                                    <span class="font-mono font-black text-base text-[#D63E2F]">¥30,510</span>
+                                </div>
+                                <div class="text-right text-xs font-bold text-[#6E472B]">4 間單人房</div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="copyText('0859-32-9000', 'Super Hotel 米子駅前 電話')" class="pixel-btn bg-white text-[#2B5B84] py-1.5 text-xs font-bold">☎️ 複製電話</button>
+                                <button onclick="openHotelSheet('super')" class="pixel-btn bg-[#2B5B84] text-white py-1.5 text-xs font-bold">📋 詳細資訊</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -358,91 +380,9 @@
                     </a>
                     <p class="text-xs text-[#6E472B] font-medium">💡 車禍就算很輕微也要報警（110），否則租車保險不理賠。租車公司 TOYOTA 機場店：<a href="tel:0859-47-0100" class="underline font-bold">0859-47-0100</a></p>
                 </div>
-            </section>
 
-            <!-- ================= TAB 5: 4人分帳本 & 清單 (SPLIT BILL & CHECKLIST) ================= -->
-            <section id="tab-expense" class="hidden space-y-4">
-                <!-- Sub-switch: Expense vs Checklist -->
-                <div class="grid grid-cols-2 gap-2.5">
-                    <button onclick="switchExpenseSubTab('bill')" id="exp-btn-bill" class="pixel-btn bg-[#E07A2E] text-white py-2.5 font-bold text-base pixel-font">
-                        💰 4人自駕分帳本
-                    </button>
-                    <button onclick="switchExpenseSubTab('check')" id="exp-btn-check" class="pixel-btn bg-white text-[#4A2E1B] py-2.5 font-bold text-base pixel-font">
-                        ❄️ 行前與隨身清單
-                    </button>
-                </div>
-
-                <!-- SUB-VIEW 1: 4-Person Expense Splitter -->
-                <div id="exp-view-bill" class="space-y-4">
-                    <!-- Summary Dashboard -->
-                    <div class="pixel-box bg-[#4A2E1B] text-white p-4 space-y-2.5">
-                        <div class="flex justify-between items-center flex-wrap gap-2">
-                            <span class="text-sm text-[#F5B041] pixel-font">📊 4人統計 (匯率 <input id="fx-rate-input" type="number" step="0.0001" inputmode="decimal" value="0.215" onchange="onFxRateManualChange()" class="w-20 bg-[#2C221E] text-[#F5B041] border border-[#F5B041] rounded px-1 text-center font-mono text-sm">)</span>
-                            <button onclick="exportExpensesToExcel()" class="pixel-btn bg-[#388E3C] text-white text-xs px-2.5 py-1 font-bold pixel-font">
-                                📊 匯出 Excel
-                            </button>
-                        </div>
-                        <div id="fx-rate-status" class="flex items-center justify-between gap-2 text-xs text-gray-300 -mt-1"></div>
-                        <div class="grid grid-cols-2 gap-2.5 pt-1">
-                            <div class="bg-[#2C221E] p-2.5 rounded border border-white/20">
-                                <div class="text-xs text-gray-300">總花費 (換算台幣)</div>
-                                <div id="total-twd" class="text-xl font-mono font-bold text-[#F5B041]">NT$ 0</div>
-                                <div id="total-breakdown" class="text-xs text-gray-300 font-mono mt-0.5"></div>
-                            </div>
-                            <div class="bg-[#2C221E] p-2.5 rounded border border-white/20">
-                                <div class="text-xs text-gray-300">平均每人 (台幣)</div>
-                                <div id="per-person-twd" class="text-xl font-mono font-bold text-[#4CAF50]">NT$ 0</div>
-                            </div>
-                        </div>
-                        <!-- Settlement Advice -->
-                        <div id="settlement-box" class="text-sm bg-[#2C221E] p-2.5 rounded border border-[#F5B041]/40 space-y-1.5">
-                            <!-- Populated via JS -->
-                        </div>
-                    </div>
-
-                    <!-- Google Sheet 同步 -->
-                    <div id="sheet-sync-box" class="pixel-box-cream p-3 space-y-2"></div>
-
-                    <!-- Customize 4 Member Names -->
-                    <div class="pixel-box-cream p-3">
-                        <div class="text-sm font-bold mb-2 pixel-font text-[#4A2E1B]">👥 設定 4 位旅伴暱稱 (點選直接修改)：</div>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="member-names-inputs">
-                            <!-- Populated via JS -->
-                        </div>
-                    </div>
-
-                    <!-- Add New Expense Form -->
-                    <div class="pixel-box p-3.5 space-y-3">
-                        <h4 class="font-bold text-sm pixel-font text-[#D63E2F]">➕ 新增一筆旅費</h4>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <input id="exp-title" type="text" placeholder="項目 (如: 羽根屋蕎麥麵)" class="border-2 border-[#4A2E1B] rounded px-3 py-2 text-sm bg-[#FFF8E7] font-bold focus:outline-none">
-                            <div class="flex gap-2">
-                                <select id="exp-currency" class="border-2 border-[#4A2E1B] rounded px-2 py-2 text-sm bg-[#FFF8E7] font-bold">
-                                    <option value="JPY">¥ 日幣</option>
-                                    <option value="TWD">NT$ 台幣</option>
-                                </select>
-                                <input id="exp-amount" type="number" inputmode="decimal" placeholder="金額" class="flex-1 min-w-0 border-2 border-[#4A2E1B] rounded px-3 py-2 text-sm bg-[#FFF8E7] font-mono font-bold focus:outline-none">
-                            </div>
-                        </div>
-                        <div id="exp-split" class="bg-[#FFF8E7] border-2 border-dashed border-[#4A2E1B]/30 rounded p-2"></div>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <select id="exp-payer" class="border-2 border-[#4A2E1B] rounded px-2.5 py-2 text-sm bg-[#FFF8E7] font-bold">
-                                <!-- Populated via JS -->
-                            </select>
-                            <button onclick="addExpense()" class="pixel-btn bg-[#E07A2E] text-white font-bold text-sm py-2 pixel-font">
-                                記帳汪！
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Expense History List -->
-                    <div id="expense-list" class="space-y-2.5">
-                        <!-- Populated via JS -->
-                    </div>
-                </div>
-
-                <!-- SUB-VIEW 2: Checklist -->
-                <div id="exp-view-check" class="hidden space-y-3.5">
+                <!-- 行前與隨身清單 -->
+                <div id="packing-checklist-view" class="space-y-3.5">
                     <div class="pixel-box p-4 space-y-3">
                         <div class="flex justify-between items-center gap-2">
                             <h3 class="font-bold text-base text-[#D63E2F] pixel-font">🛂 自駕與神在月必備物品清單</h3>
@@ -458,6 +398,76 @@
                         </div>
                     </div>
                 </div>
+            </section>
+
+            <!-- ================= TAB 5: 4人分帳本 (SPLIT BILL) ================= -->
+            <section id="tab-expense" class="hidden space-y-4">
+                <!-- Summary Dashboard -->
+                <div class="pixel-box bg-[#4A2E1B] text-white p-4 space-y-2.5">
+                    <div class="flex justify-between items-center flex-wrap gap-2">
+                        <span class="text-sm text-[#F5B041] pixel-font">📊 4人統計 (匯率 <input id="fx-rate-input" type="number" step="0.0001" inputmode="decimal" value="0.215" onchange="onFxRateManualChange()" class="w-20 bg-[#2C221E] text-[#F5B041] border border-[#F5B041] rounded px-1 text-center font-mono text-sm">)</span>
+                        <button onclick="exportExpensesToExcel()" class="pixel-btn bg-[#388E3C] text-white text-xs px-2.5 py-1 font-bold pixel-font">
+                            📊 匯出 Excel
+                        </button>
+                    </div>
+                    <div id="fx-rate-status" class="flex items-center justify-between gap-2 text-xs text-gray-300 -mt-1"></div>
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <div class="bg-[#2C221E] p-2.5 rounded border border-white/20">
+                            <div class="text-xs text-gray-300">總花費 (換算台幣)</div>
+                            <div id="total-twd" class="text-xl font-mono font-bold text-[#F5B041]">NT$ 0</div>
+                            <div id="total-breakdown" class="text-xs text-gray-300 font-mono mt-0.5"></div>
+                        </div>
+                        <div class="bg-[#2C221E] p-2.5 rounded border border-white/20">
+                            <div class="text-xs text-gray-300">平均每人 (台幣)</div>
+                            <div id="per-person-twd" class="text-xl font-mono font-bold text-[#4CAF50]">NT$ 0</div>
+                        </div>
+                    </div>
+                    <!-- Settlement Advice -->
+                    <div id="settlement-box" class="text-sm bg-[#2C221E] p-2.5 rounded border border-[#F5B041]/40 space-y-1.5">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Google Sheet 同步 -->
+                <div id="sheet-sync-box" class="pixel-box-cream p-3 space-y-2"></div>
+
+                <!-- Customize 4 Member Names -->
+                <div class="pixel-box-cream p-3">
+                    <div class="text-sm font-bold mb-2 pixel-font text-[#4A2E1B]">👥 設定 4 位旅伴暱稱 (點選直接修改)：</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="member-names-inputs">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Add New Expense Form -->
+                <div class="pixel-box p-3.5 space-y-3">
+                    <h4 class="font-bold text-sm pixel-font text-[#D63E2F]">➕ 新增一筆旅費</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <input id="exp-title" type="text" placeholder="項目 (如: 羽根屋蕎麥麵)" class="border-2 border-[#4A2E1B] rounded px-3 py-2 text-sm bg-[#FFF8E7] font-bold focus:outline-none">
+                        <div class="flex gap-2">
+                            <select id="exp-currency" class="border-2 border-[#4A2E1B] rounded px-2 py-2 text-sm bg-[#FFF8E7] font-bold">
+                                <option value="JPY">¥ 日幣</option>
+                                <option value="TWD">NT$ 台幣</option>
+                            </select>
+                            <input id="exp-amount" type="number" inputmode="decimal" placeholder="金額" class="flex-1 min-w-0 border-2 border-[#4A2E1B] rounded px-3 py-2 text-sm bg-[#FFF8E7] font-mono font-bold focus:outline-none">
+                        </div>
+                    </div>
+                    <div id="exp-split" class="bg-[#FFF8E7] border-2 border-dashed border-[#4A2E1B]/30 rounded p-2"></div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <select id="exp-payer" class="border-2 border-[#4A2E1B] rounded px-2.5 py-2 text-sm bg-[#FFF8E7] font-bold">
+                            <!-- Populated via JS -->
+                        </select>
+                        <button onclick="addExpense()" class="pixel-btn bg-[#E07A2E] text-white font-bold text-sm py-2 pixel-font">
+                            記帳汪！
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Expense History List -->
+                <div id="expense-list" class="space-y-2.5">
+                    <!-- Populated via JS -->
+                </div>
+
             </section>
 
         </main>
@@ -561,12 +571,12 @@
                 <span class="text-xs font-bold pixel-font mt-0.5">美食購物</span>
             </button>
             <button onclick="switchTab('voucher')" id="nav-voucher" class="flex flex-col items-center justify-center py-1.5 rounded text-[#FFF8E7] hover:bg-white/10 transition-all">
-                <i class="fa-solid fa-car text-lg"></i>
-                <span class="text-xs font-bold pixel-font mt-0.5">租車憑證</span>
+                <i class="fa-solid fa-ticket text-lg"></i>
+                <span class="text-xs font-bold pixel-font mt-0.5">預訂資訊</span>
             </button>
             <button onclick="switchTab('expense')" id="nav-expense" class="flex flex-col items-center justify-center py-1.5 rounded text-[#FFF8E7] hover:bg-white/10 transition-all">
                 <i class="fa-solid fa-coins text-lg"></i>
-                <span class="text-xs font-bold pixel-font mt-0.5">分帳清單</span>
+                <span class="text-xs font-bold pixel-font mt-0.5">記帳</span>
             </button>
         </nav>
 
@@ -720,6 +730,22 @@
             </div>
         </div>
 
+        <!-- ================= BOTTOM SHEET: 住宿細節（由下往上滑出）================= -->
+        <div id="hotel-sheet-root" class="hidden" role="dialog" aria-modal="true" aria-labelledby="hotel-sheet-title">
+            <div class="sheet-backdrop" onclick="closeHotelSheet()"></div>
+            <div class="sheet-panel">
+                <div class="sheet-grab-wrap" onclick="closeHotelSheet()"><div class="sheet-grab"></div></div>
+                <div class="flex justify-between items-start gap-2 px-3.5 pb-2.5 border-b-2 border-[#4A2E1B]">
+                    <div class="min-w-0">
+                        <div id="hotel-sheet-day" class="text-xs font-bold text-[#6E472B]"></div>
+                        <div id="hotel-sheet-title" class="font-black text-base text-[#D63E2F] leading-tight truncate"></div>
+                    </div>
+                    <button onclick="closeHotelSheet()" class="pixel-btn bg-[#D63E2F] text-white px-3 py-1 text-xs font-bold whitespace-nowrap flex-shrink-0">✕ 關閉</button>
+                </div>
+                <div id="hotel-sheet-body" class="sheet-body px-3.5 py-3 space-y-3 text-sm"></div>
+            </div>
+        </div>
+
         <!-- Custom Toast Notification (No alert() allowed) -->
         <div id="pixel-toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-[#4A2E1B] text-[#F5B041] border-2 border-[#F5B041] px-4 py-2.5 rounded shadow-lg text-sm font-bold pixel-font z-50 hidden items-center gap-2">
             <span>🐕</span>
@@ -728,6 +754,6 @@
 
     </div>
 
-    <script src="js/app.js?v=17"></script>
+    <script src="js/app.js?v=18"></script>
 </body>
 </html>

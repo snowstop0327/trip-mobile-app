@@ -1879,18 +1879,164 @@
         }
 
         // 預約編號：只存在這支手機（網站是公開的，不寫進程式碼）
-        (function initBookingNumbers(){
+        function bindBookingInputs(root) {
             let saved = {};
             try { saved = JSON.parse(localStorage.getItem('sanin_booking_no_v1')) || {}; } catch (e) {}
-            document.querySelectorAll('[data-booking-key]').forEach(el => {
+            (root || document).querySelectorAll('[data-booking-key]').forEach(el => {
+                if (el.dataset.bookingBound) return;
+                el.dataset.bookingBound = '1';
                 const k = el.dataset.bookingKey;
                 if (saved[k]) el.value = saved[k];
                 el.addEventListener('input', () => {
-                    saved[k] = el.value.trim();
-                    try { localStorage.setItem('sanin_booking_no_v1', JSON.stringify(saved)); } catch (e) {}
+                    let cur = {};
+                    try { cur = JSON.parse(localStorage.getItem('sanin_booking_no_v1')) || {}; } catch (e) {}
+                    cur[k] = el.value.trim();
+                    try { localStorage.setItem('sanin_booking_no_v1', JSON.stringify(cur)); } catch (e) {}
                 });
             });
-        })();
+        }
+        bindBookingInputs(document);
+
+        // ==================== 住宿細節 Bottom Sheet ====================
+        // 第一層卡片只放「入住／退房、早餐、停車、付款方式、金額」這些當下要用的；
+        // 房型拆解、取消費、館內設施等細節都收在這裡，點「📋 詳細資訊」才由下往上滑出。
+        const HOTEL_SHEETS = {
+            nono: {
+                day: 'Day 1 ｜ 12/4 (五)',
+                name: '御宿 野乃 境港',
+                addr: '鳥取県境港市大正町216',
+                tel: '0859-44-5489',
+                rooms: [
+                    '和モダン 禁煙モデレートツイン × 2 間（4 人・含早餐）',
+                ],
+                money: [
+                    '房費 ¥68,400',
+                    '− 折價券 ¥500',
+                    '− Dormy’s 點數 700',
+                    '＝ 應付 ¥67,200（每人約 ¥16,800）',
+                ],
+                warn: '💳 確認信沒寫是否已付款，Check-in 時一定要先問「要不要現場付」。',
+                facility: [
+                    '♨️ 天然溫泉「夕凪之湯」15:00〜隔天 10:00（整晚都能泡，三溫暖 1:00–5:00 暫停）',
+                    '🍜 免費「夜鳴拉麵」約 21:30〜23:00（有網站寫 22:00 開始，以館內公告為準）',
+                    '🍳 早餐自助約 70 道菜，6:30〜9:30（最後入場 9:00），境港海鮮丼必吃',
+                    '🅿️ 停車 1 晚 ¥500，15:00〜隔天 11:00；滿了會引導到站前合作停車場',
+                    '👣 全館榻榻米、房間外也能光腳走；有洗衣房',
+                ],
+            },
+            kai: {
+                day: 'Day 2 ｜ 12/5 (六)',
+                name: '星野集團 界 出雲',
+                addr: '島根県出雲市大社町日御碕604',
+                tel: '0853-54-5600',
+                rooms: [
+                    '和室 TC3（2 人）¥101,500',
+                    '和室 TA3（2 人）¥94,900',
+                    '兩間都含早晚餐、入浴稅 ¥300',
+                ],
+                money: [
+                    '總計 ¥196,400（每人約 ¥49,100）',
+                    '✅ 已刷卡預付，現場不用再付房費',
+                    '現場只會收追加的酒水、加點費用',
+                ],
+                warn: '⚠️ 取消費：40〜8 天前 10%、7〜0 天前 30%（11/28 起）、沒通知沒入住 100%；改日期或取消另收 ¥1,000 手續費。',
+                facility: [
+                    '🍱 晚餐 17:30 或 19:30 開始（Check-in 時選）；基本專案應是「福神會席」，冬季蟹會席要另外升級',
+                    '🍳 早餐官網有兩種寫法（7:00〜8:45 / 7:30〜9:30），Check-in 時跟櫃台確認時段',
+                    '♨️ 內湯＋露天風呂（面向出雲松島、有躺著泡的寢湯），泡完有島根特產湯上飲品',
+                    '🎭 石見神樂「國讓」免費、免預約，演出時間 Check-in 時問',
+                    '🅿️ 免費停車、免預約；🚫 沒有接駁車',
+                    '📶 全館免費 Wi-Fi；房內有作務衣（當睡衣穿）、足袋襪、加濕空氣清淨機',
+                    '🗼 日御碕燈塔公車站走路 1 分鐘，傍晚散步去燈塔看夕陽',
+                ],
+            },
+            super: {
+                day: 'Day 3 ｜ 12/6 (日)',
+                name: 'Super Hotel 米子駅前',
+                addr: '鳥取県米子市万能町112',
+                tel: '0859-32-9000',
+                rooms: [
+                    '分成 4 張單人預約（都是禁煙、含早餐）',
+                    '房型隨機 × 3 間，各 ¥7,560',
+                    '標準雙人床（150cm）× 1 間，¥7,830',
+                ],
+                money: [
+                    '合計 ¥30,510',
+                    '💴 現場付款',
+                ],
+                warn: '⚠️ 取消費：當天取消、沒通知沒入住都收 100%。',
+                facility: [
+                    '🅿️ 停車 1 晚 ¥500（只收現金）、先到先停只有 30 個位子、高度限 2m；15:00〜隔天 10:00 停進去就不能中途開出來，晚餐走路去米子站前吃',
+                    '♨️ 天然溫泉大浴場（男女輪替）',
+                    '🍳 免費健康早餐，6:30 開始',
+                ],
+            },
+        };
+
+        const BOOKING_INPUT_HINT = {
+            nono: '📝 預約編號（只存在這支手機）',
+            kai: '📝 預約編號（只存在這支手機）',
+            super: '📝 預約編號（4 間，只存在這支手機）',
+        };
+
+        function openHotelSheet(key) {
+            const h = HOTEL_SHEETS[key];
+            if (!h) return;
+
+            document.getElementById('hotel-sheet-day').innerText = h.day;
+            document.getElementById('hotel-sheet-title').innerText = h.name;
+
+            const li = arr => arr.map(t => `<li>${t}</li>`).join('');
+            document.getElementById('hotel-sheet-body').innerHTML = `
+                <div class="space-y-1.5">
+                    <div class="sheet-sec-title">📍 地址・電話</div>
+                    <div class="sheet-list text-[#4A2E1B] font-medium space-y-1.5">
+                        <div class="text-[13px]">${h.addr}</div>
+                        <div class="flex items-center justify-between gap-2">
+                            <a href="tel:${h.tel}" class="font-mono font-black text-[#2B5B84] underline">${h.tel}</a>
+                            <button onclick="copyText('${h.tel}', '${h.name} 電話')" class="pixel-btn bg-white text-[#2B5B84] px-2 py-0.5 text-xs font-bold">複製</button>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + ' ' + h.addr)}" target="_blank" rel="noopener" class="pixel-btn bg-[#2B5B84] text-white py-1.5 text-xs font-bold block text-center">🗺️ Google 導航</a>
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div class="sheet-sec-title">🛏️ 房型</div>
+                    <ul class="sheet-list text-[#4A2E1B]">${li(h.rooms)}</ul>
+                </div>
+                <div class="space-y-1.5">
+                    <div class="sheet-sec-title">💴 費用</div>
+                    <ul class="sheet-list text-[#4A2E1B]">${li(h.money)}</ul>
+                </div>
+                <div class="pixel-box-red p-2.5 text-xs font-bold text-[#4A2E1B] leading-relaxed">${h.warn}</div>
+                <div class="space-y-1.5">
+                    <div class="sheet-sec-title">🏨 館內與注意事項</div>
+                    <ul class="sheet-list text-[#4A2E1B]">${li(h.facility)}</ul>
+                </div>
+                <div class="space-y-1.5">
+                    <div class="sheet-sec-title">🔒 預約編號</div>
+                    <input data-booking-key="${key}" placeholder="${BOOKING_INPUT_HINT[key] || '📝 預約編號'}" class="w-full bg-white border-2 border-[#4A2E1B] rounded px-2 py-1.5 text-sm font-mono">
+                    <p class="text-xs text-[#6E472B] font-medium leading-relaxed">這個網址是公開的，姓名、預約編號不放在網頁上。Check-in 出示護照＋報預約人姓名即可；填在這裡只會存在你自己這支手機。</p>
+                </div>
+            `;
+            bindBookingInputs(document.getElementById('hotel-sheet-body'));
+
+            const root = document.getElementById('hotel-sheet-root');
+            root.classList.remove('hidden');
+            document.body.classList.add('sheet-open');
+            requestAnimationFrame(() => root.classList.add('is-open'));
+        }
+
+        function closeHotelSheet() {
+            const root = document.getElementById('hotel-sheet-root');
+            if (!root || root.classList.contains('hidden')) return;
+            root.classList.remove('is-open');
+            document.body.classList.remove('sheet-open');
+            setTimeout(() => root.classList.add('hidden'), 300);
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeHotelSheet();
+        });
 
         // ==================== 美食・購物・備案景點 ====================
         // 營業時間查自 じゃらん、食べログ、NAVITIME 等（2026/11 查詢），出發前最好再確認一次
@@ -2130,26 +2276,6 @@
                     ? "pixel-btn bg-[#E07A2E] text-white py-2.5 font-bold text-sm pixel-font"
                     : "pixel-btn bg-white text-[#4A2E1B] py-2.5 font-bold text-sm pixel-font";
             });
-        }
-
-        function switchExpenseSubTab(sub) {
-            const billView = document.getElementById('exp-view-bill');
-            const checkView = document.getElementById('exp-view-check');
-            const billBtn = document.getElementById('exp-btn-bill');
-            const checkBtn = document.getElementById('exp-btn-check');
-
-            if (sub === 'bill') {
-                autoSyncSheet();
-                billView.classList.remove('hidden');
-                checkView.classList.add('hidden');
-                billBtn.className = "pixel-btn bg-[#E07A2E] text-white py-2.5 font-bold text-base pixel-font";
-                checkBtn.className = "pixel-btn bg-white text-[#4A2E1B] py-2.5 font-bold text-base pixel-font";
-            } else {
-                checkView.classList.remove('hidden');
-                billView.classList.add('hidden');
-                checkBtn.className = "pixel-btn bg-[#E07A2E] text-white py-2.5 font-bold text-base pixel-font";
-                billBtn.className = "pixel-btn bg-white text-[#4A2E1B] py-2.5 font-bold text-base pixel-font";
-            }
         }
 
         // 小幫手：找「下一站」（旅行當天看現在時間；其他日子就是當天第一個要去的地方）
