@@ -4,14 +4,14 @@
  * - 天氣、匯率 API：直接走網路（App 本身已存在手機裡）
  * 改了檔案想強迫大家更新時，把 VERSION 加 1 即可。
  */
-const VERSION = 'v18';
+const VERSION = 'v21';
 const APP_CACHE = `sanin-app-${VERSION}`;
 const ASSET_CACHE = 'sanin-assets';
 const APP_SHELL = [
   './',
   './index.html',
-  './css/app.css?v=18',
-  './js/app.js?v=18',
+  './css/app.css?v=21',
+  './js/app.js?v=21',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -23,6 +23,7 @@ const APP_SHELL = [
   './photos/hinomisaki-shrine.jpg',
   './photos/izumo-soba.jpg',
   './photos/izumo-taisha.jpg',
+  './photos/kumano-taisha.jpg',
   './photos/mankusen.jpg',
   './photos/matsue-castle.jpg',
   './photos/mizuki-road.jpg',
